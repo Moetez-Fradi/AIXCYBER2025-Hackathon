@@ -1,0 +1,795 @@
+{
+  "info": {
+    "name": "Real Estate Tokenization Platform",
+    "description": "Complete API testing workflow for the real estate tokenization platform with Hedera integration",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000/api",
+      "type": "string"
+    },
+    {
+      "key": "owner_api_key",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "bank_api_key",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "notary_api_key",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "investor_api_key",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "regulator_api_key",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "owner_user_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "investor_user_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "asset_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "token_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "transfer_id",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "0. Health Check",
+      "item": [
+        {
+          "name": "API Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": ["{{base_url}}"],
+              "path": ["health"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "1. User Registration",
+      "item": [
+        {
+          "name": "Create Owner User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set('owner_api_key', jsonData.data.apiKey);",
+                  "    pm.collectionVariables.set('owner_user_id', jsonData.data.userId);",
+                  "    console.log('Owner API Key:', jsonData.data.apiKey);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Owner\",\n  \"email\": \"owner@realestate.com\",\n  \"role\": \"Owner\",\n  \"hederaAccountId\": \"0.0.7092377\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/users/register",
+              "host": ["{{base_url}}"],
+              "path": ["users", "register"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Bank User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set('bank_api_key', jsonData.data.apiKey);",
+                  "    console.log('Bank API Key:', jsonData.data.apiKey);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Global Bank\",\n  \"email\": \"bank@financial.com\",\n  \"role\": \"Bank\",\n  \"hederaAccountId\": \"0.0.7092377\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/users/register",
+              "host": ["{{base_url}}"],
+              "path": ["users", "register"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Notary User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set('notary_api_key', jsonData.data.apiKey);",
+                  "    console.log('Notary API Key:', jsonData.data.apiKey);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Legal Notary Services\",\n  \"email\": \"notary@legal.com\",\n  \"role\": \"Notary\",\n  \"hederaAccountId\": \"0.0.7092377\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/users/register",
+              "host": ["{{base_url}}"],
+              "path": ["users", "register"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Investor User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set('investor_api_key', jsonData.data.apiKey);",
+                  "    pm.collectionVariables.set('investor_user_id', jsonData.data.userId);",
+                  "    console.log('Investor API Key:', jsonData.data.apiKey);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Alice Investor\",\n  \"email\": \"investor@wealth.com\",\n  \"role\": \"Investor\",\n  \"hederaAccountId\": \"0.0.7092377\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/users/register",
+              "host": ["{{base_url}}"],
+              "path": ["users", "register"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Regulator User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set('regulator_api_key', jsonData.data.apiKey);",
+                  "    console.log('Regulator API Key:', jsonData.data.apiKey);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Financial Regulator\",\n  \"email\": \"regulator@gov.com\",\n  \"role\": \"Regulator\",\n  \"hederaAccountId\": \"0.0.7092377\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/users/register",
+              "host": ["{{base_url}}"],
+              "path": ["users", "register"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "2. KYC Verification",
+      "item": [
+        {
+          "name": "Verify Owner KYC",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{owner_user_id}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/users/kyc-verify",
+              "host": ["{{base_url}}"],
+              "path": ["users", "kyc-verify"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Verify Investor KYC",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{investor_user_id}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/users/kyc-verify",
+              "host": ["{{base_url}}"],
+              "path": ["users", "kyc-verify"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "3. Asset Registration",
+      "item": [
+        {
+          "name": "Register Property",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set('asset_id', jsonData.data.assetId);",
+                  "    console.log('Asset ID:', jsonData.data.assetId);",
+                  "    console.log('HCS Topic ID:', jsonData.data.hcsTopicId);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-api-key",
+                "value": "{{owner_api_key}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"House\",\n  \"description\": \"Luxury 3-bedroom villa in downtown area with modern amenities\",\n  \"location\": \"123 Main Street, New York, NY\",\n  \"totalFractions\": 1000,\n  \"documentContent\": \"Property deed and legal documents for 123 Main Street\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/assets/register",
+              "host": ["{{base_url}}"],
+              "path": ["assets", "register"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Asset Details",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{owner_api_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/assets/{{asset_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["assets", "{{asset_id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List All Assets",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{owner_api_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/assets",
+              "host": ["{{base_url}}"],
+              "path": ["assets"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "4. Fraction Issuance",
+      "item": [
+        {
+          "name": "Issue Fractions (HTS Token)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set('token_id', jsonData.data.htsTokenId);",
+                  "    console.log('HTS Token ID:', jsonData.data.htsTokenId);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-api-key",
+                "value": "{{owner_api_key}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"assetId\": \"{{asset_id}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/fractions/issue",
+              "host": ["{{base_url}}"],
+              "path": ["fractions", "issue"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Owner Balance",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{owner_api_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/fractions/balance?assetId={{asset_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["fractions", "balance"],
+              "query": [
+                {
+                  "key": "assetId",
+                  "value": "{{asset_id}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "5. Transfer Request",
+      "item": [
+        {
+          "name": "Request Transfer (Investor)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set('transfer_id', jsonData.data.transferId);",
+                  "    console.log('Transfer ID:', jsonData.data.transferId);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-api-key",
+                "value": "{{owner_api_key}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"assetId\": \"{{asset_id}}\",\n  \"to\": \"{{investor_user_id}}\",\n  \"fractions\": 100\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/transfers/request",
+              "host": ["{{base_url}}"],
+              "path": ["transfers", "request"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Transfer Status",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{owner_api_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/transfers/{{transfer_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["transfers", "{{transfer_id}}"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "6. Transfer Approvals",
+      "item": [
+        {
+          "name": "Bank Approves Transfer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-api-key",
+                "value": "{{bank_api_key}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"approved\": true,\n  \"comments\": \"Financial verification complete. Transfer approved.\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/transfers/{{transfer_id}}/approve",
+              "host": ["{{base_url}}"],
+              "path": ["transfers", "{{transfer_id}}", "approve"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Notary Approves Transfer (Auto-Execute)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-api-key",
+                "value": "{{notary_api_key}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"approved\": true,\n  \"comments\": \"Legal verification complete. Transfer approved.\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/transfers/{{transfer_id}}/approve",
+              "host": ["{{base_url}}"],
+              "path": ["transfers", "{{transfer_id}}", "approve"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Verify Transfer Executed",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{owner_api_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/transfers/{{transfer_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["transfers", "{{transfer_id}}"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "7. AI Risk Scoring",
+      "item": [
+        {
+          "name": "Record Risk Score",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-api-key",
+                "value": "{{owner_api_key}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"assetId\": \"{{asset_id}}\",\n  \"valuation\": 850000,\n  \"riskScore\": 0.12,\n  \"aiModelVersion\": \"v1.0\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/risk/record",
+              "host": ["{{base_url}}"],
+              "path": ["risk", "record"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Latest Risk Score",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{investor_api_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/risk/{{asset_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["risk", "{{asset_id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Risk Score History",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{investor_api_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/risk/{{asset_id}}/history",
+              "host": ["{{base_url}}"],
+              "path": ["risk", "{{asset_id}}", "history"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "8. Audit & Compliance",
+      "item": [
+        {
+          "name": "Get Asset History (Blockchain)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{regulator_api_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/audit/asset/{{asset_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["audit", "asset", "{{asset_id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Transfers (Regulator)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{regulator_api_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/audit/transfers",
+              "host": ["{{base_url}}"],
+              "path": ["audit", "transfers"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get System Statistics",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{regulator_api_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/audit/stats",
+              "host": ["{{base_url}}"],
+              "path": ["audit", "stats"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "9. User Profiles",
+      "item": [
+        {
+          "name": "Get Owner Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{owner_api_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/users/profile",
+              "host": ["{{base_url}}"],
+              "path": ["users", "profile"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Investor Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{investor_api_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/users/profile",
+              "host": ["{{base_url}}"],
+              "path": ["users", "profile"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List All Users (Regulator)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{regulator_api_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/users/all",
+              "host": ["{{base_url}}"],
+              "path": ["users", "all"]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
+
