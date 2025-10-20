@@ -1,0 +1,140 @@
+{
+  "info": {
+    "name": "AIXCYBER - Hedera MVP Backend",
+    "_postman_id": "aixcyber-backend-demo",
+    "description": "Postman collection to demo the permissioned registry backend (register asset, issue fractions, transfer with approvals, risk snapshot).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1 - Register Asset",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "x-user-id", "value": "owner-1" },
+          { "key": "x-user-role", "value": "owner" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"asset_id\": \"ASSET123\",\n  \"hash_doc\": \"QmExampleHashDoc\",\n  \"type\": \"House\",\n  \"owner\": \"SPV_COMPANY_1\",\n  \"total_fractions\": 1000\n}"
+        },
+        "url": { "raw": "http://localhost:3000/api/assets/register", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api","assets","register"] }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var json = pm.response.json();",
+              "if(json && json.asset){",
+              "  pm.collectionVariables.set('asset_id', json.asset.asset_id);",
+              "  console.log('asset_id set to', json.asset.asset_id);",
+              "}",
+              "pm.test('status is 200', function(){ pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2 - Issue Fractions",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "x-user-id", "value": "bank-1" },
+          { "key": "x-user-role", "value": "bank" }
+        ],
+        "url": { "raw": "http://localhost:3000/api/assets/{{asset_id}}/issue", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api","assets","{{asset_id}}","issue"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var json = pm.response.json();",
+              "if(json && json.asset && json.asset.fraction){",
+              "  pm.collectionVariables.set('tokenId', json.asset.fraction.tokenId);",
+              "  console.log('tokenId set to', json.asset.fraction.tokenId);",
+              "}",
+              "pm.test('issued', function(){ pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3 - Create Transfer Request",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "x-user-id", "value": "investor-1" },
+          { "key": "x-user-role", "value": "investor" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"asset_id\": \"{{asset_id}}\",\n  \"from\": \"SPV_COMPANY_1\",\n  \"to\": \"INVESTOR_1\",\n  \"fractions\": 100\n}" },
+        "url": { "raw": "http://localhost:3000/api/transfers/request", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api","transfers","request"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var json = pm.response.json();",
+              "if(json && json.request){",
+              "  pm.collectionVariables.set('transfer_request_id', json.request._id);",
+              "  console.log('transfer_request_id set to', json.request._id);",
+              "}",
+              "pm.test('created', function(){ pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "4 - Approve Transfer (Bank)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "x-user-id", "value": "bank-1" },
+          { "key": "x-user-role", "value": "bank" }
+        ],
+        "url": { "raw": "http://localhost:3000/api/transfers/{{transfer_request_id}}/approve", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api","transfers","{{transfer_request_id}}","approve"] }
+      },
+      "event": [ { "listen": "test", "script": { "exec": [ "pm.test('bank approved', function(){ pm.response.to.have.status(200); });" ] } } ]
+    },
+    {
+      "name": "5 - Approve Transfer (Notary)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "x-user-id", "value": "notary-1" },
+          { "key": "x-user-role", "value": "notary" }
+        ],
+        "url": { "raw": "http://localhost:3000/api/transfers/{{transfer_request_id}}/approve", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api","transfers","{{transfer_request_id}}","approve"] }
+      },
+      "event": [ { "listen": "test", "script": { "exec": [ "pm.test('notary approved and transfer executed', function(){ pm.response.to.have.status(200); });" ] } } ]
+    },
+    {
+      "name": "6 - Get Asset History",
+      "request": {
+        "method": "GET",
+        "header": [ { "key": "x-user-id", "value": "regulator-1" }, { "key": "x-user-role", "value": "regulator" } ],
+        "url": { "raw": "http://localhost:3000/api/assets/{{asset_id}}/history", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api","assets","{{asset_id}}","history"] }
+      }
+    },
+    {
+      "name": "7 - Record Risk Snapshot",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "x-user-id", "value": "bank-1" }, { "key": "x-user-role", "value": "bank" } ],
+        "body": { "mode": "raw", "raw": "{ \n  \"valuation\": 80000,\n  \"risk_score\": 0.12,\n  \"ai_model_version\": \"v1.0\"\n}" },
+        "url": { "raw": "http://localhost:3000/api/risk/{{asset_id}}", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api","risk","{{asset_id}}"] }
+      }
+    }
+  ]
+}
